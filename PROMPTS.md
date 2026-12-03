@@ -1,0 +1,13 @@
+# PROMPTS.md
+Log each AI interaction as you go. Template:
+
+## 1. <what you asked>
+- **Prompt:** ...
+- **What the AI got wrong:** ...
+- **How I caught it:** ...
+- **What I did:** ...
+
+Examples worth recording from this project (only keep ones that really happened to you):
+- Availability using `now()` (transaction start) instead of `clock_timestamp()`, which can miscount holds after waiting on a lock.
+- Idempotency check done before taking the hold lock, which lets two concurrent retries both pass.
+- Tests that "pass" because they run sequentially, or that never assert the DB counts.
